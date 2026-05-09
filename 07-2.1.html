@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>笔记详情 - 学海方舟</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "微软雅黑";
+        }
+
+        /* 顶部导航栏 */
+        .navbar {
+            width: 100%;
+            height: 60px;
+            background: #165dff;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 80px;
+            color: white;
+            position: fixed;
+            top: 0;
+            z-index: 999;
+        }
+
+        .logo {
+            font-size: 22px;
+            font-weight: bold;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 35px;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-size: 16px;
+            transition: 0.3s;
+        }
+
+        .nav-links a:hover{
+            opacity: 0.8;
+        }
+
+        .user-area {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .logout-btn {
+            background: white;
+            color: #165dff;
+            border: none;
+            padding: 5px 12px;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+
+        /* 主体布局  */
+        .container {
+            display: flex;
+            margin-top: 80px;
+        }
+
+        /* 左侧目录栏 */
+        .toc-sidebar {
+            width: 220px;
+            background: white;
+            margin: 10px;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            padding: 20px;
+            height: calc(100vh - 80px);
+            overflow-y: auto;
+        }
+
+        .toc-sidebar h3 {
+            color: #333;
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #eee;
+        }
+
+        .toc-list {
+            list-style: none;
+        }
+
+        .toc-list li {
+            padding: 8px 10px;
+            margin: 5px 0;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 14px;
+            color: #555;
+        }
+
+        .toc-list li:hover, .toc-list li.active {
+            background-color: #e7f3ff;
+            color: #007bff;
+        }
+
+        /* 中间笔记内容区 */
+        .note-content {
+            flex: 1;
+            margin: 10px;
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            padding: 30px;
+            height: calc(100vh - 80px);
+            overflow-y: auto;
+        }
+
+        .note-content h1 {
+            color: #333;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid #eee;
+        }
+
+        .note-content .meta-info {
+            font-size: 14px;
+            color: #666;
+            margin-bottom: 25px;
+            display: flex;
+            gap: 20px;
+        }
+
+        .note-content .content-body {
+            line-height: 1.8;
+            color: #444;
+        }
+
+        .note-content .content-body h2 {
+            margin: 25px 0 15px;
+            color: #007bff;
+        }
+
+        .note-content .content-body p {
+            margin: 10px 0;
+        }
+
+        /* 评论区 */
+        .comment-section {
+            margin-top: 30px;
+            border-top: 1px solid #eee;
+            padding-top: 20px;
+        }
+
+        .comment-section textarea {
+            width: 100%;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            padding: 10px;
+            min-height: 80px;
+            font-size: 13px;
+            margin-bottom: 10px;
+            resize: vertical;
+        }
+
+        .comment-section button {
+            background-color: #007bff;
+            color: white;
+            border: none;
+            padding: 6px 18px;
+            border-radius: 3px;
+            cursor: pointer;
+            font-size: 13px;
+        }
+
+        .comment-list {
+            margin-top:20px;
+        }
+
+        .comment-list .comment-item {
+            padding: 12px;
+            background: #f9f9f9;
+            border-radius: 4px;
+            margin-bottom: 10px;
+        }
+
+        .comment-item .user-name {
+            font-weight: bold;
+            color: #007bff;
+            font-size: 14px;
+            margin-bottom: 5px;
+        }
+
+        .comment-item .comment-text {
+            font-size: 14px;
+            color: #555;
+        }
+
+        /* 页脚 */
+        footer {
+            background-color: #165dff;
+            color: white;
+            text-align: center;
+            padding: 20px 0;
+            width: 100%;
+            margin-top: auto;
+            position: fixed;
+            left: 0;
+            bottom: 0;
+        }
+
+        /* 响应式适配 */
+        @media (max-width: 768px) {
+            .navbar {
+                padding: 0 20px;
+            }
+            .nav-links {
+                display: none;
+            }
+            .banner-content h1 {
+                font-size: 32px;
+            }
+            .feature-list {
+                flex-direction: column;
+                align-items: center;
+            }
+            .resource-list {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- 顶部导航 -->
+    <nav class="navbar">
+        <div class="logo">学海方舟</div>
+        <div class="nav-links">
+            <a href="index.html">首页</a>
+            <a href="04.html">学习打卡</a>
+            <a href="07.html">学习资源</a>
+            <a href="08.html">学习社区</a>
+            <a href="09.html">个人中心</a>
+        </div>
+
+        <div class="user-area" id="userArea">
+            <!-- 登录后显示用户名和退出按钮 -->
+        </div>
+    </nav>
+
+    <!-- 主体内容 -->
+    <div class="container">
+        <!-- 目录导航 -->
+        <div class="toc-sidebar">
+            <h3>笔记目录</h3>
+            <ul class="toc-list" id="tocList">
+                <li class="active" data-target="chapter1">第一章 函数与极限</li>
+                <li data-target="chapter2">第二章 导数与微分</li>
+                <li data-target="chapter3">第三章 微分中值定理与导数应用</li>
+                <li data-target="chapter4">第四章 不定积分</li>
+                <li data-target="chapter5">第五章 定积分</li>
+                <li data-target="chapter6">第六章 定积分的应用</li>
+            </ul>
+        </div>
+
+        <!-- 中间笔记内容区 -->
+        <div class="note-content">
+            <h1 id="noteMainTitle">高等数学上册重点笔记</h1>
+            <div class="meta-info">
+                <span>📚 科目：高等数学</span>
+                <span>👤 作者:学长A</span>
+                <span>📅 更新时间:2026-03-15</span>
+                <span>👁️ 阅读量:1286</span>
+            </div>
+            <div class="content-body">
+                <div id="chapter1">
+                    <h2>第一章 函数与极限</h2>
+                    <p>1. 函数的概念:设数集D⊂R,如果对于每个x∈D,按照一定的法则f,总有唯一确定的y∈R与之对应，则称f是定义在D上的函数，记作y=f(x)，x∈D。</p>
+                    <p>2. 函数的有界性、单调性、奇偶性、周期性的定义与判断方法。</p>
+                    <p>3. 数列极限的定义:lim(n→∞) xₙ = a ⇔ ∀ε>0,∃N∈N⁺,当n>N时,|xₙ - a| < ε。</p>
+                    <p>4. 函数极限的定义与性质，夹逼准则、单调有界准则。</p>
+                </div>
+                <div id="chapter2" style="display:none;">
+                    <h2>第二章 导数与微分</h2>
+                    <p>1. 导数的定义:f'(x₀) = lim(Δx→0) [f(x₀+Δx) - f(x₀)] / Δx</p>
+                    <p>2. 基本初等函数的导数公式与四则运算法则。</p>
+                    <p>3. 复合函数求导、隐函数求导、参数方程求导方法。</p>
+                    <p>4. 微分的定义与几何意义，可导与可微的关系。</p>
+                </div>
+                <div id="chapter3" style="display:none;">
+                    <h2>第三章 微分中值定理与导数应用</h2>
+                    <p>1. 罗尔定理、拉格朗日中值定理、柯西中值定理的条件与结论。</p>
+                    <p>2. 洛必达法则求未定式极限的方法与注意事项。</p>
+                    <p>3. 函数单调性与极值的判断，凹凸性与拐点的求法。</p>
+                </div>
+                <div id="chapter4" style="display:none;">
+                    <h2>第四章 不定积分</h2>
+                    <p>1. 不定积分的定义与性质，基本积分公式表。</p>
+                    <p>2. 换元积分法（第一类、第二类）的应用技巧。</p>
+                    <p>3. 分部积分法的适用场景与公式:∫u dv = uv - ∫v du。</p>
+                </div>
+                <div id="chapter5" style="display:none;">
+                    <h2>第五章 定积分</h2>
+                    <p>1. 定积分的定义与几何意义，牛顿-莱布尼茨公式。</p>
+                    <p>2. 定积分的性质，变上限积分求导方法。</p>
+                    <p>3. 定积分的换元法与分部积分法。</p>
+                </div>
+                <div id="chapter6" style="display:none;">
+                    <h2>第六章 定积分的应用</h2>
+                    <p>1. 平面图形的面积计算（直角坐标、极坐标）。</p>
+                    <p>2. 旋转体的体积计算方法。</p>
+                    <p>3. 平面曲线的弧长计算。</p>
+                </div>
+
+                <!-- 评论区 -->
+                <div class="comment-section">
+                <h3>📝 笔记评论</h3>
+                <textarea id="commentInput" placeholder="写下你的疑问或补充..."></textarea>
+                <button id="publishBtn" class="publish-btn">发布评论</button>
+
+                <div class="comment-list" id="commentList">
+                    <!-- 初始评论 -->
+                    <div class="comment-item">
+                        <div class="user-name">同学B</div>
+                        <div class="comment-text">这个笔记整理得太清晰了！极限部分的夹逼准则终于搞懂了！</div>
+                    </div>
+                    <div class="comment-item">
+                        <div class="user-name">小C</div>
+                        <div class="comment-text">请问第二章的复合函数求导有没有更详细的例题呀？</div>
+                    </div>
+                </div>
+            </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 页脚 -->
+    <footer>
+        <p>© 2026 学海方舟 - 大学生学习互助平台</p >
+    </footer>
+
+    <script>
+        // 统一的存储键名
+        const STORAGE_KEY = 'xuehaifangzhou_currentUser';
+        const POSTS_KEY = 'xuehaifangzhou_posts';
+
+        // 获取当前登录用户
+        function getLoginUser() {
+            return localStorage.getItem(STORAGE_KEY);
+        }
+
+        // 退出登录
+        function doLogout() {
+            localStorage.removeItem(STORAGE_KEY);
+            location.href = 'index.html';
+        }
+
+        // 渲染登录状态UI
+        function renderUserUI() {
+            const user = getLoginUser();
+            const userArea = document.getElementById('userArea');
+
+            if (user) {
+                userArea.innerHTML = `
+                    <span>你好, ${user}</span>
+                    <button class="logout-btn" onclick="doLogout()">退出登录</button>
+                `;
+            } else {
+                userArea.innerHTML = `
+                    <a href="03.html" style="color:white; text-decoration:none;">登录/注册</a >
+                `;
+            }
+        }
+        // 页面加载时初始化
+        window.onload = function () {
+            // 渲染用户状态（显示用户名/登录按钮）
+            renderUserUI();
+        }
+
+        // 目录点击切换章节内容
+        const tocList = document.querySelectorAll('.toc-list li');
+        const chapters = document.querySelectorAll('.content-body > div[id^="chapter"]');
+        tocList.forEach(item => {
+            item.addEventListener('click', () => {
+                tocList.forEach(li => li.classList.remove('active'));
+                item.classList.add('active');
+                chapters.forEach(ch => ch.style.display = 'none');
+                const targetId = item.getAttribute('data-target');
+                document.getElementById(targetId).style.display = 'block';
+            });
+        });
+
+        // 根据URL参数切换不同笔记
+        const urlParams = new URLSearchParams(window.location.search);
+        const noteId = urlParams.get('id');
+        if (noteId === 'english') {
+            document.getElementById('noteTitle').textContent = '大学英语四级高频词汇笔记';
+            document.getElementById('noteMainTitle').textContent = '大学英语四级高频词汇笔记';
+        } else if (noteId === 'c') {
+            document.getElementById('noteTitle').textContent = 'C语言程序设计易错点笔记';
+            document.getElementById('noteMainTitle').textContent = 'C语言程序设计易错点笔记';
+        }
+
+        // 评论发布功能
+        const commentInput = document.getElementById('commentInput');
+        const publishBtn = document.getElementById('publishBtn');
+        const commentList = document.getElementById('commentList');
+        // 模拟当前登录用户名
+        const currentUser = "你";
+
+        publishBtn.addEventListener('click', () => {
+            // 获取输入的评论内容，去除首尾空格
+            const commentText = commentInput.value.trim();
+            // 如果输入为空，不执行发布
+            if (!commentText) {
+                alert("请输入评论内容！");
+                return;
+            }
+
+            // 创建新的评论元素
+            const newComment = document.createElement('div');
+            newComment.className = 'comment-item';
+            newComment.innerHTML = `
+                <div class="user-name">${currentUser}</div>
+                <div class="comment-text">${commentText}</div>
+            `;
+
+            // 将新评论添加到评论列表的最上方
+            commentList.prepend(newComment);
+
+            // 清空输入框
+            commentInput.value = "";
+        });
+    </script>
+</body>
+</html>

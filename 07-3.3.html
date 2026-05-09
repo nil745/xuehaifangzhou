@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>C语言真题 - 学海方舟</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "微软雅黑";
+        }
+
+        /* 顶部导航栏 */
+        .navbar {
+            width: 100%;
+            height: 60px;
+            background: #165dff;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 80px;
+            color: white;
+            position: fixed;
+            top: 0;
+            z-index: 999;
+        }
+
+        .logo {
+            font-size: 22px;
+            font-weight: bold;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 35px;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-size: 16px;
+            transition: 0.3s;
+        }
+
+        .nav-links a:hover{
+            opacity: 0.8;
+        }
+
+        .user-area {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .logout-btn {
+            background: white;
+            color: #165dff;
+            border: none;
+            padding: 5px 12px;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+
+        /* 主体布局 */
+        .container {
+            display: flex;
+            margin-top: 80px;
+        }
+
+        /* 目录 */
+        .toc-sidebar {
+            width: 180px;
+            background: #fff;
+            padding: 20px 10px;
+            border-right: 1px solid #eee;
+        }
+
+        .toc-sidebar h3 {
+            font-size: 16px;
+            margin-bottom: 15px;
+            color: #333;
+        }
+
+        .toc-sidebar ul {
+            list-style: none;
+        }
+
+        .toc-sidebar li {
+            padding: 8px 10px;
+            margin: 5px 0;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 14px;
+            color: #555;
+        }
+
+        .toc-sidebar li:hover,
+        .toc-sidebar li.active {
+            background-color: #e7f3ff;
+            color: #007bff;
+        }
+
+        /* 真题内容区 */
+        .zhenti-content {
+            flex: 1;
+            padding: 30px;
+            background-color: #fff;
+        }
+
+        .zhenti-content h1 {
+            font-size: 22px;
+            color: #333;
+            margin-bottom: 15px;
+        }
+
+        .meta-info {
+            font-size: 14px;
+            color: #666;
+            margin-bottom: 30px;
+            display: flex;
+            gap: 15px;
+        }
+
+        .year-content {
+            display: none;
+            line-height: 1.8;
+            font-size: 14px;
+            color: #333;
+        }
+
+        .year-content.show {
+            display: block;
+        }
+
+        .year-content h2 {
+            font-size: 18px;
+            color: #007bff;
+            margin: 20px 0 10px;
+        }
+
+        .question {
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 1px dashed #eee;
+        }
+
+        .question p {
+            margin-bottom: 8px;
+        }
+
+        .answer-btn {
+            background: #007bff;
+            color: white;
+            border: none;
+            padding: 5px 12px;
+            border-radius: 3px;
+            cursor: pointer;
+            font-size: 12px;
+            margin-top: 5px;
+        }
+
+        .answer-text {
+            display: none;
+            margin-top: 10px;
+            padding: 10px;
+            background: #f8f9fa;
+            border-radius: 4px;
+            font-size: 13px;
+        }
+
+        /* 评论区 */
+        .comment-section {
+            margin-top: 30px;
+            border-top: 1px solid #eee;
+            padding-top: 20px;
+        }
+
+        .comment-section h4 {
+            font-size: 15px;
+            color: #333;
+            margin-bottom: 12px;
+        }
+
+        .comment-section textarea {
+            width: 100%;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            padding: 10px;
+            min-height: 80px;
+            font-size: 13px;
+            margin-bottom: 10px;
+            resize: vertical;
+        }
+
+        .publish-btn {
+            background-color: #007bff;
+            color: white;
+            border: none;
+            padding: 6px 18px;
+            border-radius: 3px;
+            cursor: pointer;
+            font-size: 13px;
+        }
+
+        .comment-list {
+            margin-top: 20px;
+        }
+
+        .comment-item {
+            padding: 10px;
+            margin-bottom: 10px;
+            font-size: 13px;
+            background: #f9f9f9;
+            border-radius: 4px;
+        }
+
+        .comment-item .user-name {
+            color: #007bff;
+            font-weight: bold;
+            margin-bottom: 4px;
+        }
+
+        /* 页脚 */
+        .footer {
+            background-color: #165dff;
+            color: white;
+            text-align: center;
+            padding: 5px 0;
+            width: 100%;
+            margin-top: auto;
+            position: fixed;
+            left: 0;
+            bottom: 0;
+        }
+    </style>
+</head>
+<body>
+    <!-- 顶部导航 -->
+    <nav class="navbar">
+        <div class="logo">学海方舟</div>
+        <div class="nav-links">
+            <a href="index.html">首页</a>
+            <a href="04.html">学习打卡</a>
+            <a href="07.html">学习资源</a>
+            <a href="08.html">学习社区</a>
+            <a href="09.html">个人中心</a>
+        </div>
+
+        <div class="user-area" id="userArea">
+            <!-- 登录后显示用户名和退出按钮 -->
+        </div>
+    </nav>
+
+    <div class="container">
+        <!-- 年份目录 -->
+        <div class="toc-sidebar">
+            <h3>真题年份</h3>
+            <ul>
+                <li class="active" onclick="switchYear(0)">2024-2025学年</li>
+                <li onclick="switchYear(1)">2023-2024学年</li>
+                <li onclick="switchYear(2)">2022-2023学年</li>
+            </ul>
+        </div>
+
+        <!-- 真题内容 -->
+        <div class="zhenti-content">
+            <h1>C语言程序设计期末真题</h1>
+            <div class="meta-info">
+                <span>科目: C语言</span>
+                <span>类型: 期末真题</span>
+                <span>更新时间: 2026-03-20</span>
+            </div>
+
+            <!-- 2024-2025真题 -->
+            <div class="year-content show" id="year0">
+                <h2>2024-2025学年 期末试卷</h2>
+                <div class="question">
+                    <p>一、选择题(每小题3分,共30分)</p>
+                    <p>1. 下列哪个是C语言的关键字?</p>
+                    <p>A. define<br>B. include<br>C. if<br>D. main</p>
+                    <button class="answer-btn" onclick="toggleAnswer(0)">显示答案</button>
+                    <div class="answer-text" id="ans0">答案:C<br>解析:if是C语言的关键字,define和include是预处理指令，main是函数名。</div>
+                </div>
+                <div class="question">
+                    <p>二、编程题(每小题15分,共30分)</p>
+                    <p>1. 编写程序,计算1到100的和。</p>
+                    <button class="answer-btn" onclick="toggleAnswer(1)">显示答案</button>
+                    <div class="answer-text" id="ans1">
+                        参考代码：<br>
+                        #include &lt;stdio.h&gt;<br>
+                        int main() {<br>
+                        &nbsp;&nbsp;int sum = 0;<br>
+                        &nbsp;&nbsp;for(int i=1; i<=100; i++){<br>
+                        &nbsp;&nbsp;&nbsp;&nbsp;sum += i;<br>
+                        &nbsp;&nbsp;}<br>
+                        &nbsp;&nbsp;printf("1到100的和是:%d", sum);<br>
+                        &nbsp;&nbsp;return 0;<br>
+                        }
+                    </div>
+                </div>
+            </div>
+
+            <!-- 2023-2024真题 -->
+            <div class="year-content" id="year1">
+                <h2>2023-2024学年 期末试卷</h2>
+                <div class="question">
+                    <p>一、选择题(每小题3分,共30分)</p>
+                    <p>1. 若定义`int a=5;`，则表达式`a++`的值是？</p>
+                    <p>A. 4<br>B. 5<br>C. 6<br>D. 不确定</p>
+                    <button class="answer-btn" onclick="toggleAnswer(2)">显示答案</button>
+                    <div class="answer-text" id="ans2">答案:B<br>解析：后置自增`a++`先返回变量当前值，再自增，所以返回5。</div>
+                </div>
+            </div>
+
+            <!-- 2022-2023真题 -->
+            <div class="year-content" id="year2">
+                <h2>2022-2023学年 期末试卷</h2>
+                <div class="question">
+                    <p>一、选择题(每小题3分,共30分)</p>
+                    <p>1. 下列哪个不是合法的变量名？</p>
+                    <p>A. _name<br>B. age123<br>C. 123age<br>D. student_id</p>
+                    <button class="answer-btn" onclick="toggleAnswer(3)">显示答案</button>
+                    <div class="answer-text" id="ans3">答案:C<br>解析:C语言变量名不能以数字开头,只能以字母或下划线开头。</div>
+                </div>
+            </div>
+
+            <!-- 评论区 -->
+            <div class="comment-section">
+                <h4>📝 真题讨论</h4>
+                <textarea id="commentInput" placeholder="写下你的疑问或讨论..."></textarea>
+                <button class="publish-btn" id="publishBtn">发布评论</button>
+
+                <div class="comment-list" id="commentList">
+                    <div class="comment-item">
+                        <div class="user-name">编程小白</div>
+                        <div class="comment-text">2024年的编程题和我期末考试的题型几乎一样,太有用了！</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 页脚 -->
+    <div class="footer">
+        © 2026 学海方舟 - 大学生学习互助平台
+    </div>
+
+    <script>
+        // 统一的存储键名
+        const STORAGE_KEY = 'xuehaifangzhou_currentUser';
+        const POSTS_KEY = 'xuehaifangzhou_posts';
+
+        // 获取当前登录用户
+        function getLoginUser() {
+            return localStorage.getItem(STORAGE_KEY);
+        }
+
+        // 退出登录
+        function doLogout() {
+            localStorage.removeItem(STORAGE_KEY);
+            location.href = 'index.html';
+        }
+
+        // 渲染登录状态UI
+        function renderUserUI() {
+            const user = getLoginUser();
+            const userArea = document.getElementById('userArea');
+
+            if (user) {
+                userArea.innerHTML = `
+                    <span>你好, ${user}</span>
+                    <button class="logout-btn" onclick="doLogout()">退出登录</button>
+                `;
+            } else {
+                userArea.innerHTML = `
+                    <a href="03.html" style="color:white; text-decoration:none;">登录/注册</a >
+                `;
+            }
+        }
+        // 页面加载时初始化
+        window.onload = function () {
+            // 渲染用户状态（显示用户名/登录按钮）
+            renderUserUI();
+        }
+
+        // 年份切换
+        function switchYear(index) {
+            document.querySelectorAll('.year-content').forEach(item => {
+                item.classList.remove('show');
+            });
+            document.querySelectorAll('.toc-sidebar li').forEach((li, idx) => {
+                li.classList.toggle('active', idx === index);
+            });
+            document.getElementById(`year${index}`).classList.add('show');
+        }
+
+        // 答案显示/隐藏
+        function toggleAnswer(id) {
+            const ans = document.getElementById(`ans${id}`);
+            ans.style.display = ans.style.display === 'block' ? 'none' : 'block';
+        }
+
+        // 评论发布
+        const commentInput = document.getElementById('commentInput');
+        const publishBtn = document.getElementById('publishBtn');
+        const commentList = document.getElementById('commentList');
+        const currentUser = "你";
+
+        publishBtn.addEventListener('click', () => {
+            const commentText = commentInput.value.trim();
+            if (!commentText) {
+                alert("请输入评论内容！");
+                return;
+            }
+
+            const newComment = document.createElement('div');
+            newComment.className = 'comment-item';
+            newComment.innerHTML = `
+                <div class="user-name">${currentUser}</div>
+                <div class="comment-text">${commentText}</div>
+            `;
+
+            commentList.prepend(newComment);
+            commentInput.value = "";
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>学习社区互助 - 学海方舟</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "微软雅黑";
+        }
+
+        html, body {
+            height: 100%;
+        }
+
+        /* 顶部导航栏 */
+        .navbar {
+            width: 100%;
+            height: 60px;
+            background: #165dff;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 80px;
+            color: white;
+            position: fixed;
+            top: 0;
+            z-index: 999;
+        }
+
+        .logo {
+            font-size: 22px;
+            font-weight: bold;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 35px;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-size: 16px;
+            transition: 0.3s;
+        }
+
+        .nav-links a:hover{
+            opacity: 0.8;
+        }
+
+        .user-area {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .logout-btn {
+            background: white;
+            color: #165dff;
+            border: none;
+            padding: 5px 12px;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+
+        /* 页面主体 */
+        .container {
+            flex: 1;
+            max-width: 1200px;
+            margin: 30px auto;
+            padding: 0 20px;
+            padding-bottom: 50px;
+        }
+        
+        .page-title {
+            text-align: center;
+            margin-bottom: 30px;
+            margin-top: 80px;
+        }
+
+        .page-title h1 {
+            color: #333;
+            margin-bottom: 10px;
+        }
+
+        .page-title p {
+            color: #666;
+        }
+
+        /* 社区标签 */
+        .community-tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 25px;
+        }
+
+        .tab-btn {
+            background-color: #e9ecef;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+
+        .tab-btn.active {
+            background-color: #165dff;
+            color: white;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        /* 问答模块 */
+        .qa-item {
+            padding: 15px 0;
+            border-bottom: 1px solid #eee;
+        }
+        .qa-user {
+            font-size: 14px;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+        .qa-title {
+            font-size: 15px;
+            color: #333;
+            margin-bottom: 5px;
+        }
+        .qa-desc {
+            font-size: 13px;
+            color: #666;
+            margin-bottom: 8px;
+        }
+        .qa-meta {
+            font-size: 12px;
+            color: #999;
+        }
+
+        /* 经验分享模块 */
+        .exp-item {
+            padding: 15px 0;
+            border-bottom: 1px solid #eee;
+        }
+
+        .exp-title {
+            font-size: 15px;
+            color: #333;
+            margin-bottom: 5px;
+        }
+
+        .exp-author {
+            font-size: 13px;
+            color: #666;
+            margin-bottom: 5px;
+        }
+
+        .exp-summary {
+            font-size: 13px;
+            color: #666;
+            margin-bottom: 8px;
+        }
+
+        .exp-meta {
+            font-size: 12px;
+            color: #999;
+        }
+
+        /* 学习小组 */
+        .group-card {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .group-info h4 {
+            font-size: 16px;
+            color: #2196F3;
+            margin-bottom: 5px;
+        }
+
+        .group-info p {
+            font-size: 13px;
+            color: #666;
+        }
+
+        .join-btn {
+            background-color: #2196F3;
+            color: #fff;
+            border: none;
+            padding: 6px 16px;
+            border-radius: 4px;
+            cursor: pointer;
+            text-decoration: none;
+            font-size: 13px;
+        }
+       
+        footer {
+            background-color: #165dff;
+            color: white;
+            text-align: center;
+            padding: 30px 0;
+            width: 100%;
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            margin-top: auto;
+        }
+
+         /* 响应式适配 */
+        @media (max-width: 768px) {
+            .navbar {
+                padding: 0 20px;
+            }
+            .nav-links {
+                display: none;
+            }
+            .banner-content h1 {
+                font-size: 32px;
+            }
+            .feature-list {
+                flex-direction: column;
+                align-items: center;
+            }
+            .resource-list {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- 顶部导航 -->
+    <nav class="navbar">
+        <div class="logo">学海方舟</div>
+        <div class="nav-links">
+            <a href="index.html">首页</a>
+            <a href="04.html">学习打卡</a>
+            <a href="07.html">学习资源</a>
+            <a href="08.html">学习社区</a>
+            <a href="09.html">个人中心</a>
+        </div>
+
+        <div class="user-area" id="userArea">
+            <!-- 登录后显示用户名和退出按钮 -->
+        </div>
+    </nav>
+
+    <!-- 主体内容 -->
+     <div class="container">
+        <div class="page-title">
+            <h1>👥 学习社区互助</h1>
+            <p>发布疑问、分享经验，加入同频学习小组，和伙伴一起打卡进步</p >
+        </div>
+
+        <!-- 社区标签 -->
+        <div class="community-tabs">
+            <button class="tab-btn active" onclick="switchTab('qa')">问答广场</button>
+            <button class="tab-btn" onclick="switchTab('exp')">经验分享</button>
+            <button class="tab-btn" onclick="switchTab('group')">学习小组</button>
+        </div>
+
+        <!-- 问答列表 -->
+        <div id="qa" class="tab-content active">
+            <div class="qa-item">
+                <div class="qa-user">用户A</div>
+                <div class="qa-title">高数极限题总是算错怎么办？</div>
+                <div class="qa-desc">求大佬分享一下解题技巧和易错点总结...</div>
+                <div class="qa-meta">回复:12 | 浏览:234</div>
+            </div>
+            <div class="qa-item">
+                <div class="qa-user">用户B</div>
+                <div class="qa-title">四级听力怎么快速提分？</div>
+                <div class="qa-desc">听力一直在150分,求有效练习方法...</div>
+                <div class="qa-meta">回复:28 | 浏览:567</div>
+            </div>
+        </div>
+
+        <!-- 经验分享 -->
+        <div id="exp" class="tab-content">
+            <div class="exp-item">
+                <div class="exp-title">《一个月过四级的超详细备考计划》</div>
+                <div class="exp-author">用户C</div>
+                <div class="exp-summary">分享了每天的单词、听力、阅读安排,亲测从400+提到520+...</div>
+                <div class="exp-meta">点赞:128 | 收藏:205 | 评论:32</div>
+            </div>
+            <div class="exp-item">
+                <div class="exp-title">《高数期末不挂科必看的10个易错点》</div>
+                <div class="exp-author">用户D</div>
+                <div class="exp-summary">整理了极限、导数、积分中最容易踩坑的题目和解题思路...</div>
+                <div class="exp-meta">点赞:89 | 收藏:156 | 评论:17</div>
+            </div>
+        </div>
+
+         <!-- 学习小组 -->
+        <div id="group" class="tab-content">
+            <div class="group-card">
+                <div class="group-info">
+                    <h4>期末冲刺互助群</h4>
+                    <p>成员数:128人 | 今日打卡:96人</p>
+                </div>
+                <a href="08-1.html?group=期末冲刺互助群" class="join-btn">加入小组</a>
+            </div>
+            <div class="group-card">
+                <div class="group-info">
+                    <h4>四六级备考小分队</h4>
+                    <p>成员数:256人 | 今日打卡:182人</p>
+                </div>
+                <a href="08-2.html?group=四六级备考小分队" class="join-btn">加入小组</a>
+            </div>
+        </div>
+    </div>
+     </div>
+     <!-- 页脚 -->
+    <footer>
+        <p>© 2026 学海方舟 - 大学生学习互助平台</p >
+    </footer> 
+    <script>
+        // 统一的存储键名
+        const STORAGE_KEY = 'xuehaifangzhou_currentUser';
+        const POSTS_KEY = 'xuehaifangzhou_posts';
+
+        // 获取当前登录用户
+        function getLoginUser() {
+            return localStorage.getItem(STORAGE_KEY);
+        }
+
+        // 退出登录
+        function doLogout() {
+            localStorage.removeItem(STORAGE_KEY);
+            location.href = 'index.html';
+        }
+
+        // 渲染登录状态UI
+        function renderUserUI() {
+            const user = getLoginUser();
+            const userArea = document.getElementById('userArea');
+
+            if (user) {
+                userArea.innerHTML = `
+                    <span>你好, ${user}</span>
+                    <button class="logout-btn" onclick="doLogout()">退出登录</button>
+                `;
+            } else {
+                userArea.innerHTML = `
+                    <a href="03.html" style="color:white; text-decoration:none;">登录/注册</a >
+                `;
+            }
+        }
+        // 页面加载时初始化
+        window.onload = function () {
+            // 渲染用户状态（显示用户名/登录按钮）
+            renderUserUI();
+        }
+
+        // 标签切换功能
+        function switchTab(tabName) {
+            // 隐藏所有内容
+            document.querySelectorAll('.tab-content').forEach(content => {
+                content.classList.remove('active');
+            });
+            // 移除所有按钮的active状态
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+
+            // 显示对应内容，激活按钮
+            document.getElementById(tabName).classList.add('active');
+            event.target.classList.add('active');
+        }
+    </script>
+</body>
+</html>

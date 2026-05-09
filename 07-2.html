@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <title>学霸笔记 - 学海方舟</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "微软雅黑";
+        }
+
+        /* 顶部导航栏 */
+        .navbar {
+            width: 100%;
+            height: 60px;
+            background: #165dff;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 80px;
+            color: white;
+            position: fixed;
+            top: 0;
+            z-index: 999;
+        }
+
+        .logo {
+            font-size: 22px;
+            font-weight: bold;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 35px;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-size: 16px;
+            transition: 0.3s;
+        }
+
+        .nav-links a:hover{
+            opacity: 0.8;
+        }
+
+        .user-area {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .logout-btn {
+            background: white;
+            color: #165dff;
+            border: none;
+            padding: 5px 12px;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+
+        /* 内容容器 */
+        .container {
+            flex: 1;
+            max-width: 1200px;
+            margin: 30px auto;
+            padding: 20px;
+            margin-top: 80px;
+        }
+
+        .page-title {
+            text-align: center;
+            color: #333;
+            margin-bottom: 30px;
+        }
+
+        /* 课件卡片 */
+        .course-card {
+            background: white;
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 15px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .course-info h3 {
+            color: #165dff;
+            margin-bottom: 5px;
+        }
+
+        .course-info p {
+            color: #666;
+            font-size: 14px;
+        }
+
+        .download-btn {
+            background: #165dff;
+            color: white;
+            border: none;
+            padding: 8px 15px;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+
+        /* 页脚 */
+        footer {
+            background-color: #165dff;
+            color: white;
+            text-align: center;
+            padding: 30px 0;
+            width: 100%;
+            margin-top: auto;
+            position: fixed;
+            left: 0;
+            bottom: 0;
+        }
+
+         /* 响应式适配 */
+        @media (max-width: 768px) {
+            .navbar {
+                padding: 0 20px;
+            }
+            .nav-links {
+                display: none;
+            }
+            .banner-content h1 {
+                font-size: 32px;
+            }
+            .feature-list {
+                flex-direction: column;
+                align-items: center;
+            }
+            .resource-list {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- 顶部导航 -->
+    <nav class="navbar">
+        <div class="logo">学海方舟</div>
+        <div class="nav-links">
+            <a href="index.html">首页</a>
+            <a href="04.html">学习打卡</a>
+            <a href="07.html">学习资源</a>
+            <a href="08.html">学习社区</a>
+            <a href="09.html">个人中心</a>
+        </div>
+
+        <div class="user-area" id="userArea">
+            <!-- 登录后显示用户名和退出按钮 -->
+        </div>
+    </nav>
+
+    <div class="container">
+        <h1 class="page-title">学霸笔记</h1>
+
+        <!-- 高数笔记 -->
+        <div class="course-card">
+            <div class="course-info">
+                <h3>高等数学上册重点笔记</h3>
+                <p>大一上学期 · 学长学姐手写标记版，重点难点一目了然</p >
+            </div>
+            <button class="download-btn" onclick="location.href='07-2.1.html'">查看笔记</button>
+        </div>
+
+        <!-- 英语课笔记-->
+        <div class="course-card">
+            <div class="course-info">
+                <h3>大学英语四级高频词汇笔记</h3>
+                <p>大二 · 四级词汇分类整理，搭配例句和记忆技巧</p >
+            </div>
+            <button class="download-btn" onclick="location.href='07-2.2.html'">查看笔记</button>
+        </div>
+
+        <!-- C语言课笔记-->
+        <div class="course-card">
+            <div class="course-info">
+                <h3>C语言程序设计易错点笔记</h3>
+                <p>大一上学期 · 基础错误和解题技巧总结</p >
+            </div>
+            <button class="download-btn"  onclick="location.href='07-2.3.html'">查看笔记</button>
+        </div>
+    </div>
+
+    <!-- 页脚 -->
+    <footer>
+        <p>© 2026 学海方舟 - 大学生学习互助平台</p >
+    </footer>
+
+    <script>
+        // 统一的存储键名
+        const STORAGE_KEY = 'xuehaifangzhou_currentUser';
+        const POSTS_KEY = 'xuehaifangzhou_posts';
+
+        // 获取当前登录用户
+        function getLoginUser() {
+            return localStorage.getItem(STORAGE_KEY);
+        }
+
+        // 退出登录
+        function doLogout() {
+            localStorage.removeItem(STORAGE_KEY);
+            location.href = 'index.html';
+        }
+
+        // 渲染登录状态UI
+        function renderUserUI() {
+            const user = getLoginUser();
+            const userArea = document.getElementById('userArea');
+
+            if (user) {
+                userArea.innerHTML = `
+                    <span>你好, ${user}</span>
+                    <button class="logout-btn" onclick="doLogout()">退出登录</button>
+                `;
+            } else {
+                userArea.innerHTML = `
+                    <a href="03.html" style="color:white; text-decoration:none;">登录/注册</a >
+                `;
+            }
+        }
+        // 页面加载时初始化
+        window.onload = function () {
+            // 渲染用户状态（显示用户名/登录按钮）
+            renderUserUI();
+        }
+    </script>
+</body>
+</html>

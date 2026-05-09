@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>笔记详情 - 学海方舟</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "微软雅黑";
+        }
+
+        /* 顶部导航栏 */
+        .navbar {
+            width: 100%;
+            height: 60px;
+            background: #165dff;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 80px;
+            color: white;
+            position: fixed;
+            top: 0;
+            z-index: 999;
+        }
+
+        .logo {
+            font-size: 22px;
+            font-weight: bold;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 35px;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-size: 16px;
+            transition: 0.3s;
+        }
+
+        .nav-links a:hover{
+            opacity: 0.8;
+        }
+
+        .user-area {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .logout-btn {
+            background: white;
+            color: #165dff;
+            border: none;
+            padding: 5px 12px;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+
+        /* 主体布局  */
+        .container {
+            display: flex;
+            margin-top: 80px;
+        }
+
+        /* 左侧目录栏 */
+        .toc-sidebar {
+            width: 220px;
+            background: white;
+            margin: 10px;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            padding: 20px;
+            height: calc(100vh - 80px);
+            overflow-y: auto;
+        }
+
+        .toc-sidebar h3 {
+            color: #333;
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #eee;
+        }
+
+        .toc-list {
+            list-style: none;
+        }
+
+        .toc-list li {
+            padding: 8px 10px;
+            margin: 5px 0;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 14px;
+            color: #555;
+        }
+
+        .toc-list li:hover, .toc-list li.active {
+            background-color: #e7f3ff;
+            color: #007bff;
+        }
+
+        /* 中间笔记内容区 */
+        .note-content {
+            flex: 1;
+            margin: 10px;
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            padding: 30px;
+            height: calc(100vh - 80px);
+            overflow-y: auto;
+        }
+
+        .note-content h1 {
+            color: #333;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid #eee;
+        }
+
+        .note-content .meta-info {
+            font-size: 14px;
+            color: #666;
+            margin-bottom: 25px;
+            display: flex;
+            gap: 20px;
+        }
+
+        .note-content .content-body {
+            line-height: 1.8;
+            color: #444;
+        }
+
+        .note-content .content-body h2 {
+            margin: 25px 0 15px;
+            color: #007bff;
+        }
+
+        .note-content .content-body p {
+            margin: 10px 0;
+        }
+
+        /* 评论区 */
+        .comment-section {
+            margin-top: 30px;
+            border-top: 1px solid #eee;
+            padding-top: 20px;
+        }
+
+        .comment-section textarea {
+            width: 100%;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            padding: 10px;
+            min-height: 80px;
+            font-size: 13px;
+            margin-bottom: 10px;
+            resize: vertical;
+        }
+        
+        .comment-section button {
+            background-color: #007bff;
+            color: white;
+            border: none;
+            padding: 6px 18px;
+            border-radius: 3px;
+            cursor: pointer;
+            font-size: 13px;
+        }
+
+        .comment-list {
+            margin-top:20px;
+        }
+
+        .comment-list .comment-item {
+            padding: 12px;
+            background: #f9f9f9;
+            border-radius: 4px;
+            margin-bottom: 10px;
+        }
+
+        .comment-item .user-name {
+            font-weight: bold;
+            color: #007bff;
+            font-size: 14px;
+            margin-bottom: 5px;
+        }
+
+        .comment-item .comment-text {
+            font-size: 14px;
+            color: #555;
+        }
+
+        /* 页脚 */
+        footer {
+            background-color: #165dff;
+            color: white;
+            text-align: center;
+            padding: 20px 0;
+            width: 100%;
+            margin-top: auto;
+            position: fixed;
+            left: 0;
+            bottom: 0;
+        }
+
+        /* 响应式适配 */
+        @media (max-width: 768px) {
+            .navbar {
+                padding: 0 20px;
+            }
+            .nav-links {
+                display: none;
+            }
+            .banner-content h1 {
+                font-size: 32px;
+            }
+            .feature-list {
+                flex-direction: column;
+                align-items: center;
+            }
+            .resource-list {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- 顶部导航 -->
+    <nav class="navbar">
+        <div class="logo">学海方舟</div>
+        <div class="nav-links">
+            <a href="index.html">首页</a>
+            <a href="04.html">学习打卡</a>
+            <a href="07.html">学习资源</a>
+            <a href="08.html">学习社区</a>
+            <a href="09.html">个人中心</a>
+        </div>
+
+        <div class="user-area" id="userArea">
+            <!-- 登录后显示用户名和退出按钮 -->
+        </div>
+    </nav>
+
+    <!-- 主体内容 -->
+    <div class="container">
+        <!-- 目录导航 -->
+        <div class="toc-sidebar">
+            <h3>笔记目录</h3>
+            <ul class="toc-list" id="tocList">
+                <li class="active" data-target="chapter1">变量与数据类型易错点</li>
+                <li data-target="chapter2">运算符与表达式陷阱</li>
+                <li data-target="chapter3">分支与循环语句易错点</li>
+                <li data-target="chapter4">数组与字符串常见错误</li>
+                <li data-target="chapter5">指针入门避坑指南</li>
+            </ul>
+        </div>
+
+        <!-- 中间笔记内容区 -->
+        <div class="note-content">
+            <h1 id="noteMainTitle">C语言程序设计易错点笔记</h1>
+            <div class="meta-info">
+                <span>📚 科目:C语言</span>
+                <span>👤 作者:编程大神</span>
+                <span>📅 更新时间:2026-03-17</span>
+                <span>👁️ 阅读量:1375</span>
+            </div>
+            <div class="content-body">
+                <div id="chapter1">
+                    <h2>变量与数据类型易错点</h2>
+                    <p>1. 变量未初始化直接使用:C语言局部变量默认值是随机垃圾值,必须手动初始化！</p>
+                    <p>2. 整数溢出问题:int 类型范围是 -2^31~2^31-1,超出会溢出，结果变成负数。</p>
+                    <p>3. 浮点数精度误差：不要用 == 直接比较两个浮点数，要用差值小于某个极小值判断。</p>
+                    <p>4. 字符型与整数混用:char 本质是 ASCII 码整数，'0' 和数字 0 完全不同！</p>
+                </div>
+                <div id="chapter2" style="display:none;">
+                    <h2>运算符与表达式陷阱</h2>
+                    <p>1. 赋值运算符 `=` 和相等判断 `==` 极易写错，会导致逻辑错误。</p>
+                    <p>2. 自增/自减运算符的前置与后置区别：`++i` 先加再用，`i++` 先用再加。</p>
+                    <p>3. 逻辑运算符的短路特性：`&&` 前面为假时，后面不执行；`||` 前面为真时，后面不执行。</p>
+                    <p>4. 运算符优先级错误：比如 `&` 优先级低于 `==`，容易导致逻辑错误。</p>
+                </div>
+                <div id="chapter3" style="display:none;">
+                    <h2>分支与循环语句易错点</h2>
+                    <p>1. `if/for/while` 后面如果不加 `{}`，只会执行紧跟的第一条语句。</p>
+                    <p>2. `else` 总是和最近的 `if` 配对，缩进不影响逻辑。</p>
+                    <p>3. `for` 循环的三个表达式：初始化、条件、更新，都可以省略，但分号不能少。</p>
+                </div>
+                <div id="chapter4" style="display:none;">
+                    <h2>数组与字符串常见错误</h2>
+                    <p>1. 数组下标越界：数组下标从 0 开始，长度为 n 的数组下标范围是 0~n-1。</p>
+                    <p>2. 字符串必须以 `'\0'` 结尾，否则 `strlen` 等函数会读取越界内存。</p>
+                    <p>3. 字符串不能直接用 `=` 赋值，需要用 `strcpy` 函数。</p>
+                </div>
+                <div id="chapter5" style="display:none;">
+                    <h2>指针入门避坑指南</h2>
+                    <p>1. 空指针 `NULL`：不指向任何有效内存，不能直接解引用。</p>
+                    <p>2. 野指针：指向已释放内存或未初始化的指针，会导致程序崩溃。</p>
+                    <p>3. 数组名和指针的区别：数组名是地址常量，不能被赋值。</p>
+                </div>
+
+                <!-- 评论区 -->
+                <div class="comment-section">
+                <h3>📝 笔记评论</h3>
+                <textarea id="commentInput" placeholder="写下你的疑问或补充..."></textarea>
+                <button id="publishBtn" class="publish-btn">发布评论</button>
+
+                <div class="comment-list" id="commentList">
+                    <!-- 初始评论 -->
+                    <div class="comment-item">
+                        <div class="user-name">同学C</div>
+                        <div class="comment-text">终于搞懂浮点数不能用==比较了！之前一直踩这个坑！</div>
+                    </div>
+                    <div class="comment-item">
+                        <div class="user-name">小A</div>
+                        <div class="comment-text">有没有指针部分的详细例题呀？这部分总是搞混~</div>
+                    </div>
+                </div>
+            </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 页脚 -->
+    <footer>
+        <p>© 2026 学海方舟 - 大学生学习互助平台</p >
+    </footer>
+
+    <script>
+        // 统一的存储键名
+        const STORAGE_KEY = 'xuehaifangzhou_currentUser';
+        const POSTS_KEY = 'xuehaifangzhou_posts';
+
+        // 获取当前登录用户
+        function getLoginUser() {
+            return localStorage.getItem(STORAGE_KEY);
+        }
+
+        // 退出登录
+        function doLogout() {
+            localStorage.removeItem(STORAGE_KEY);
+            location.href = 'index.html';
+        }
+
+        // 渲染登录状态UI
+        function renderUserUI() {
+            const user = getLoginUser();
+            const userArea = document.getElementById('userArea');
+
+            if (user) {
+                userArea.innerHTML = `
+                    <span>你好, ${user}</span>
+                    <button class="logout-btn" onclick="doLogout()">退出登录</button>
+                `;
+            } else {
+                userArea.innerHTML = `
+                    <a href="03.html" style="color:white; text-decoration:none;">登录/注册</a >
+                `;
+            }
+        }
+        // 页面加载时初始化
+        window.onload = function () {
+            // 渲染用户状态（显示用户名/登录按钮）
+            renderUserUI();
+        }
+
+        // 目录点击切换章节内容
+        const tocList = document.querySelectorAll('.toc-list li');
+        const chapters = document.querySelectorAll('.content-body > div[id^="chapter"]');
+        tocList.forEach(item => {
+            item.addEventListener('click', () => {
+                tocList.forEach(li => li.classList.remove('active'));
+                item.classList.add('active');
+                chapters.forEach(ch => ch.style.display = 'none');
+                const targetId = item.getAttribute('data-target');
+                document.getElementById(targetId).style.display = 'block';
+            });
+        });
+
+        // 根据URL参数切换不同笔记
+        const urlParams = new URLSearchParams(window.location.search);
+        const noteId = urlParams.get('id');
+        if (noteId === 'english') {
+            document.getElementById('noteTitle').textContent = '大学英语四级高频词汇笔记';
+            document.getElementById('noteMainTitle').textContent = '大学英语四级高频词汇笔记';
+        } else if (noteId === 'c') {
+            document.getElementById('noteTitle').textContent = 'C语言程序设计易错点笔记';
+            document.getElementById('noteMainTitle').textContent = 'C语言程序设计易错点笔记';
+        }
+
+        // 评论发布功能
+        const commentInput = document.getElementById('commentInput');
+        const publishBtn = document.getElementById('publishBtn');
+        const commentList = document.getElementById('commentList');
+        // 模拟当前登录用户名
+        const currentUser = "你";
+
+        publishBtn.addEventListener('click', () => {
+            // 获取输入的评论内容，去除首尾空格
+            const commentText = commentInput.value.trim();
+            // 如果输入为空，不执行发布
+            if (!commentText) {
+                alert("请输入评论内容！");
+                return;
+            }
+
+            // 创建新的评论元素
+            const newComment = document.createElement('div');
+            newComment.className = 'comment-item';
+            newComment.innerHTML = `
+                <div class="user-name">${currentUser}</div>
+                <div class="comment-text">${commentText}</div>
+            `;
+
+            // 将新评论添加到评论列表的最上方
+            commentList.prepend(newComment);
+
+            // 清空输入框
+            commentInput.value = "";
+        });
+    </script>
+</body>
+</html>

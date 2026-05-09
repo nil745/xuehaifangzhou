@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>C语言课件 - 学海方舟</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "微软雅黑";
+        }
+
+        /* 顶部导航栏 */
+        .navbar {
+            width: 100%;
+            height: 60px;
+            background: #165dff;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 80px;
+            color: white;
+            position: fixed;
+            top: 0;
+            z-index: 999;
+        }
+
+        .logo {
+            font-size: 22px;
+            font-weight: bold;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 35px;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-size: 16px;
+            transition: 0.3s;
+        }
+
+        .nav-links a:hover{
+            opacity: 0.8;
+        }
+
+        .user-area {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .logout-btn {
+            background: white;
+            color: #165dff;
+            border: none;
+            padding: 5px 12px;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+
+        /* 主体布局 */
+        .container {
+            max-width: 1200px;
+            margin: 40px auto;
+            padding: 0 20px;
+            margin-top: 80px;
+        }
+
+        .page-title { 
+            font-size: 24px; 
+            color: #333; 
+            margin-bottom: 15px; 
+        }
+
+        .meta-info {
+            font-size: 14px;
+            color: #666;
+            margin-bottom: 20px;
+            display: flex;
+            gap: 15px;
+        }
+
+        .download-btn {
+            background-color: #28a745;
+            color: #fff;
+            border: none;
+            padding: 8px 20px;
+            border-radius: 4px;
+            cursor: pointer;
+            margin-bottom: 25px;
+        }
+
+        /* 课件预览框 */
+        .preview-box {
+            background: #fff;
+            border: 1px solid #eee;
+            padding: 20px;
+            border-radius: 6px;
+            min-height: 400px;
+            line-height: 2;
+            white-space: pre-wrap;
+            font-size: 15px;
+            color: #333;
+        }
+
+        /* 页脚 */
+        footer {
+            background-color: #165dff;
+            color: white;
+            text-align: center;
+            padding: 15px 0;
+            width: 100%;
+            margin-top: auto;
+            position: fixed;
+            left: 0;
+            bottom: 0;
+        }
+    </style>
+</head>
+<body>
+    <!-- 顶部导航 -->
+    <nav class="navbar">
+        <div class="logo">学海方舟</div>
+        <div class="nav-links">
+            <a href="index.html">首页</a>
+            <a href="04.html">学习打卡</a>
+            <a href="07.html">学习资源</a>
+            <a href="08.html">学习社区</a>
+            <a href="09.html">个人中心</a>
+        </div>
+
+        <div class="user-area" id="userArea">
+            <!-- 登录后显示用户名和退出按钮 -->
+        </div>
+    </nav>
+
+    <!-- 主体内容 -->
+    <div class="container">
+        <h1 class="page-title">C语言程序设计课件</h1>
+        <div class="meta-info">
+            <span>科目:C语言</span>
+            <span>类型：课程课件</span>
+            <span>格式:TXT文档</span>
+        </div>
+
+        <!-- 下载按钮 -->
+        <button class="download-btn" onclick="downFile()">📥 下载课件</button>
+
+        <!-- 在线预览区域 -->
+        <div class="preview-box" id="previewContent">C语言程序设计基础课件
+            第一章 C语言入门
+            1. C语言程序结构
+            2. 头文件与main函数
+            3. 注释规范
+
+            第二章 数据类型与变量
+            1. int char float double
+            2. 变量命名规则
+            3. 常量与标识符
+
+            第三章 运算符与表达式
+            1. 算术运算符
+            2. 关系、逻辑运算符
+            3. 自增自减运算
+
+            第四章 流程控制
+            1. if else 分支语句
+            2. for while 循环
+            3. break 与 continue 用法
+        </div>
+    </div>
+
+    <footer>
+        <p>© 2026 学海方舟 - 大学生学习互助平台</p >
+    </footer>
+
+    <script>
+        // 统一的存储键名
+        const STORAGE_KEY = 'xuehaifangzhou_currentUser';
+        const POSTS_KEY = 'xuehaifangzhou_posts';
+
+        // 获取当前登录用户
+        function getLoginUser() {
+            return localStorage.getItem(STORAGE_KEY);
+        }
+
+        // 退出登录
+        function doLogout() {
+            localStorage.removeItem(STORAGE_KEY);
+            location.href = 'index.html';
+        }
+
+        // 渲染登录状态UI
+        function renderUserUI() {
+            const user = getLoginUser();
+            const userArea = document.getElementById('userArea');
+
+            if (user) {
+                userArea.innerHTML = `
+                    <span>你好, ${user}</span>
+                    <button class="logout-btn" onclick="doLogout()">退出登录</button>
+                `;
+            } else {
+                userArea.innerHTML = `
+                    <a href="03.html" style="color:white; text-decoration:none;">登录/注册</a >
+                `;
+            }
+        }
+        // 页面加载时初始化
+        window.onload = function () {
+            // 渲染用户状态（显示用户名/登录按钮）
+            renderUserUI();
+        }
+        
+        // 拿预览框里的内容直接用来下载
+        function downFile(){
+            // 获取预览框里的文字
+            let text = document.getElementById("previewContent").innerText;
+
+            // 生成可正常打开的txt文件
+            let blob = new Blob([text], {type: "text/plain"});
+            let url = URL.createObjectURL(blob);
+
+            let a = document.createElement("a");
+            a.href = url;
+            a.download = "C语言程序设计课件.txt";
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+        }
+    </script>
+</body>
+</html>

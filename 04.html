@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>学海方舟 - 学习打卡</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "微软雅黑";
+        }
+
+        html, body {
+            height: 100%;
+        }
+
+        body {
+            display: flex;
+            flex-direction: column;
+            background-color: #f5f7fa;
+            padding-top: 60px;
+        }
+
+        .navbar {
+            width: 100%;
+            height: 60px;
+            background: #165dff;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 80px;
+            color: white;
+            position: fixed;
+            top: 0;
+            z-index: 999;
+        }
+
+        .logo {
+            font-size: 22px;
+            font-weight: bold;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+        }
+
+        .user-area {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .logout-btn {
+            background: white;
+            color: #165dff;
+            border: none;
+            padding: 5px 12px;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+
+        .container {
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .status-text {
+            font-size: 18px;
+            color: #333;
+            margin-bottom: 15px;
+        }
+
+        .streak-count {
+            font-size: 36px;
+            color: #165dff;
+            font-weight: bold;
+            margin: 15px 0;
+        }
+
+        .streak-label {
+            color: #999;
+            margin-bottom: 30px;
+        }
+
+        .check-btn {
+            width: 80%;
+            max-width: 500px;
+            padding: 12px;
+            background-color: #165dff;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        .check-btn:disabled {
+            background-color: #ccc;
+            cursor: not-allowed;
+        }
+
+        footer {
+            background-color: #165dff;
+            color: white;
+            text-align: center;
+            padding: 30px 0;
+            width: 100%;
+            margin-top: auto;
+        }
+
+         /* 响应式适配 */
+        @media (max-width: 768px) {
+            .navbar {
+                padding: 0 20px;
+            }
+            .nav-links {
+                display: none;
+            }
+            .banner-content h1 {
+                font-size: 32px;
+            }
+            .feature-list {
+                flex-direction: column;
+                align-items: center;
+            }
+            .resource-list {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- 导航栏 -->
+    <div class="navbar">
+        <div class="logo">学海方舟</div>
+        <div class="nav-links">
+            <a href="index.html">首页</a>
+            <a href="04.html">学习打卡</a>
+            <a href="07.html">学习资源</a >
+            <a href="08.html">学习社区</a>
+            <a href="06.html">个人中心</a>
+        </div>
+        <div class="user-area" id="userArea">
+            <!-- 登录后显示用户名和退出按钮 -->
+        </div>
+    </div>
+
+    <!-- 打卡内容 -->
+    <div class="container">
+        <h3 style="color:#165dff; margin-bottom:10px;">每日学习打卡</h3>
+        <div class="status-text" id="statusText">今日状态：未打卡</div>
+        <div class="streak-count" id="streakCount">0</div>
+        <div class="streak-label">连续打卡天数</div>
+        <button class="check-btn" id="checkBtn" onclick="handleCheckIn()">立即打卡</button>
+    </div>
+
+    <!-- 页脚 -->
+    <footer>
+        <p>© 2026 学海方舟 - 大学生学习互助平台</p>
+    </footer>
+
+    <script>
+        // 统一的存储键名
+        const STORAGE_KEY = 'xuehaifangzhou_currentUser';
+        const CHECKIN_KEY = 'xuehaifangzhou_checkinData';
+
+        // 获取当前登录用户
+        function getLoginUser() {
+            return localStorage.getItem(STORAGE_KEY);
+        }
+
+        // 退出登录
+        function doLogout() {
+            localStorage.removeItem(STORAGE_KEY);
+            location.href = 'index.html';
+        }
+
+        // 渲染登录状态UI
+        function renderUserUI() {
+            const user = getLoginUser();
+            const userArea = document.getElementById('userArea');
+
+            if (user) {
+                userArea.innerHTML = `
+                    <span>你好, ${user}</span>
+                    <button class="logout-btn" onclick="doLogout()">退出登录</button>
+                `;
+            } else {
+                userArea.innerHTML = `
+                    <a href="03.html" style="color:white; text-decoration:none;">登录/注册</a>
+                `;
+            }
+        }
+
+        // 打卡逻辑
+        function handleCheckIn() {
+            const user = getLoginUser();
+            if (!user) {
+                alert("请先登录！");
+                location.href = '03.html';
+                return;
+            }
+
+            const today = new Date().toDateString();
+            const checkinData = JSON.parse(localStorage.getItem(CHECKIN_KEY)) || {};
+
+            if (checkinData.lastCheckinDate === today) {
+                alert("今日已打卡！");
+                return;
+            }
+
+            // 计算连续打卡天数
+            const yesterday = new Date();
+            yesterday.setDate(yesterday.getDate() - 1);
+            const yesterdayStr = yesterday.toDateString();
+
+            if (checkinData.lastCheckinDate === yesterdayStr) {
+                checkinData.streakDays = (checkinData.streakDays || 0) + 1;
+            } else if (!checkinData.lastCheckinDate) {
+                checkinData.streakDays = 1;
+            } else {
+                checkinData.streakDays = 1;
+            }
+
+            checkinData.lastCheckinDate = today;
+            localStorage.setItem(CHECKIN_KEY, JSON.stringify(checkinData));
+
+            alert("打卡成功！坚持就是胜利！");
+            updateCheckinUI();
+        }
+
+        // 更新打卡状态显示
+        function updateCheckinUI() {
+            const checkinData = JSON.parse(localStorage.getItem(CHECKIN_KEY)) || {};
+            const today = new Date().toDateString();
+
+            document.getElementById('streakCount').textContent = checkinData.streakDays || 0;
+
+            if (checkinData.lastCheckinDate === today) {
+                document.getElementById('statusText').innerHTML = "今日状态：已打卡 ✅";
+                document.getElementById('checkBtn').disabled = true;
+                document.getElementById('checkBtn').textContent = "今日已打卡";
+            } else {
+                document.getElementById('statusText').innerHTML = "今日状态：未打卡";
+                document.getElementById('checkBtn').disabled = false;
+                document.getElementById('checkBtn').textContent = "立即打卡";
+            }
+        }
+
+        // 页面加载时初始化
+        window.onload = function () {
+            // 渲染用户状态（显示用户名/登录按钮）
+            renderUserUI();
+            // 更新打卡状态
+            updateCheckinUI();
+        };
+    </script>
+</body>
+</html>

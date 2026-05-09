@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>学海方舟</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "微软雅黑";
+        }
+
+        .navbar {
+            width: 100%;
+            height: 60px;
+            background: #165dff;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 80px;
+            color: white;
+            position: fixed;
+            top: 0;
+            z-index: 999;
+        }
+
+        .logo {
+            font-size: 22px;
+            font-weight: bold;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 35px;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-size: 16px;
+            transition: 0.3s;
+        }
+        .nav-links a:hover{
+            opacity: 0.8;
+        }
+
+        .auth-btn {
+            background-color: white;
+            color: #165dff;
+            padding: 6px 16px;
+            border-radius: 4px;
+            text-decoration: none;
+            font-size: 15px;
+        }
+
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logout-btn {
+            padding: 4px 10px;
+            background-color: #fff;
+            color: #4a90e2;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+
+        .banner {
+            width: 100%;
+            height: 500px;
+            background: linear-gradient(135deg, #165dff 0%, #69b1ff 100%);
+            margin-top: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            text-align: center;
+        }
+
+        .banner-content h1 {
+            font-size: 48PX;
+            margin-bottom: 15PX;
+        }
+
+        .banner-content P {
+            font-size: 20px;
+            margin-bottom: 30PX;
+            opacity: 0.9;
+        }
+
+        .banner-btn {
+            background-color: white;
+            color: #165dff;
+            padding: 12px 30px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-size: 17px;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .banner-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+        }
+
+        .gongnengqu {
+            width: 100%;
+            padding: 80px 0;
+            background-color: #f8fafc;
+        }
+        .suoyou {
+            max-width: 1200px;
+            margin:  0 auto;
+        }
+
+        .biaoti {
+            text-align: center;
+            font-size: 32px;
+            color: #333;
+            margin-bottom: 50px;
+        }
+
+        .gongneng {
+            display: flex;
+            gap: 30px;
+            justify-content: center;
+        }
+
+
+        .gongneng a{
+            text-decoration: none;
+            color: #165dff;
+        }
+        .gongnengka {
+            background-color: white;
+            width: 320px;
+            padding: 35px 25px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+            text-align: center;
+            transform: 0.3s;
+        }
+
+        .gongnengka:hover {
+            transform: translateY(-15px);
+            box-shadow: 0 12px 24px rgba(0, 0, 0, 0.1);
+        }
+
+        .gongnengtuniao {
+            width: 60px;
+            height: 60px;
+            background-color: #e6f0ff;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            color: #165dff;
+            font-size: 26px;
+        }
+
+        .gongnengka h3 {
+            font-size: 20px;
+            color: #333;
+            margin-bottom: 12px;
+        }
+
+        .gongnengka p {
+            font-size: 15px;
+            color: #666;
+            line-height: 1.7;
+        }
+
+        .remenziyuanqu {
+            width: 100%;
+            padding: 80px 0;
+        }
+
+        .ziyuan {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 25px;
+        }
+
+        .ziyuanka {
+            background-color: white;
+            border: 1px solid #eee;
+            border-radius: 8px;
+            overflow: hidden;
+            transition: 0.3s;
+        }
+
+        .ziyuanka:hover {
+            box-shadow: 0 6px 16px rgba(0, 0, 0, 0.08);
+        }
+
+        .ziyuanfengmian {
+            width: 100%;
+            height: 140px;
+            overflow: hidden;
+        }
+
+        .ziyuanfengmian img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+        .ziyuanxingxi {
+            padding: 15px;
+        }
+
+        .xiaobiaoti {
+            font-size: 16px;
+            color: #333;
+            margin-bottom: 8px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .ziyuanshuju {
+            font-size: 13px;
+            color: #999;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        footer {
+            background-color: #165dff;
+            color: white;
+            text-align: center;
+            padding: 30px 0;
+            margin-top: 40px;
+        }
+
+        /* 响应式适配 */
+        @media (max-width: 768px) {
+            .navbar {
+                padding: 0 20px;
+            }
+            .nav-links {
+                display: none;
+            }
+            .banner-content h1 {
+                font-size: 32px;
+            }
+            .feature-list {
+                flex-direction: column;
+                align-items: center;
+            }
+            .resource-list {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+    </style>
+</head>
+<body>
+     <!-- 导航栏 -->
+    <nav class="navbar">
+        <div class="logo">学海方舟</div>
+        <div class="nav-links">
+            <a href="index.html">首页</a>
+            <a href="04.html" class="need-login">学习打卡</a>
+            <a href="07.html" class="need-login">学习资源</a>
+            <a href="08.html" class="need-login">学习社区</a>
+            <a href="09.html" class="need-login">个人中心</a>
+        </div>
+
+        <div class="auth-area">
+        <!-- 未登录时显示 -->
+        <a href="03.html" class="auth-btn" id="login-btn">登录/注册</a >
+        <!-- 已登录时显示 -->
+        <div class="user-info" id="user-info" style="display: none;">
+            <span id="username-text"></span>
+            <button class="logout-btn" onclick="dologout()">退出登录</button>
+        </div>
+    </nav>
+
+    <!-- 轮播 -->
+    <div class="banner">
+        <div class="banner-content">
+            <h1>学海方舟，伴你同行</h1>
+            <p>大学生学习资源共享·互助交流平台，让学习不再孤单</p>
+            <a href="#core" class="banner-btn">立即探索</a>
+        </div>
+    </div>
+
+    <!-- 功能模块 -->
+    <section id="core" class="gongnengqu">
+        <div class="suoyou">
+            <h2 class="biaoti">平台核心功能</h2>
+            <div class="gongneng">
+                <div class="gongnengka">
+                    <a href="07.html" class="need-login">
+                        <div class="gongnengtubiao">📚</div>
+                    <h3>海量学习资源</h3>
+                    <p>课件、笔记、真题全覆盖，高效解决学习资料难找问题</p>
+                    </a>
+                </div>
+                
+                <div class="gongnengka">
+                    <a href="08.html" class="need-login">
+                        <div class="gongnengtubiao">👥</div>
+                    <h3>学习社区互助</h3>
+                    <p>发布疑问、分享经验，加入同频学习小组，和伙伴一起打卡进步</p>
+                    </a>
+                </div>
+
+                <div class="gongnengka">
+                    <a href="09.html" class="need-login">
+                        <div class="gongnengtubiao">📝</div>
+                    <h3>个人学习管理</h3>
+                    <p>资源收藏、笔记整理一站式管理，轻松规划学习进度</p>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 热门资源区 -->
+     <section class="remenziyuanqu">
+        <div class="suoyou">
+            <h2 class="biaoti">热门学习资源</h2>
+            <div class="ziyuan">
+                <div class="ziyuanka">
+                    <div class="ziyuanfengmian">
+                        <img src="01.jpg" alt="高等数学上册期末复习笔记封面">
+                    </div>
+                    <div class="ziyuanxingxi">
+                        <div class="xiaobiaoti">高等数学上册期末复习笔记</div>
+                        <div class="ziyuanshuju">
+                            <span>高数</span>
+                            <span>下载 2360</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="ziyuanka">
+                    <div class="ziyuanfengmian">
+                        <img src="02.jpg" alt="大学英语四级真题解析封面">
+                    </div>
+                    <div class="ziyuanxingxi">
+                        <div class="xiaobiaoti">大学英语四级真题解析</div>
+                        <div class="ziyuanshuju">
+                            <span>英语</span>
+                            <span>下载 1850</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="ziyuanka">
+                    <div class="ziyuanfengmian">
+                        <img src="03.jpg" alt="C语言入门经典课件封面">
+                    </div>
+                    <div class="ziyuanxingxi">
+                        <div class="xiaobiaoti">C语言入门经典课件</div>
+                        <div class="ziyuanshuju">
+                            <span>计算机</span>
+                            <span>下载 2300</span>
+                        </div>
+                    </div>
+                </div>
+
+                 <div class="ziyuanka">
+                    <div class="ziyuanfengmian">
+                        <img src="04.jpg" alt="线性代数公式大全封面">
+                    </div>
+                    <div class="ziyuanxingxi">
+                        <div class="xiaobiaoti">线性代数公式大全</div>
+                        <div class="ziyuanshuju">
+                            <span>数学</span>
+                            <span>下载 1450</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+     </section>
+
+     <!-- 页脚 -->
+    <footer>
+        <p>© 2026 学海方舟 - 大学生学习互助平台 </p>
+    </footer>
+
+    <script>
+        // 和登录页统一的存储键名
+        const STORAGE_KEY = 'xuehaifangzhou_currentUser';
+        // 获取当前登录用户
+        function getLoginUser() {
+             return localStorage.getItem(STORAGE_KEY);
+        }
+
+        // 退出登录
+        function dologout() {
+           localStorage.removeItem(STORAGE_KEY);
+            // 退出后跳转到首页
+            location.href = 'index.html?time='+ new Date().getTime();
+        }
+
+        // 页面加载时自动切换状态
+        window.onload = function () {
+            const user = getLoginUser();
+            const loginBtn = 
+            document.getElementById('login-btn');
+            const userInfo =
+            document.getElementById('user-info');
+            const usernameText = 
+            document.getElementById('username-text');
+
+            if (user) {
+                // 已登录
+                 loginBtn.style.display = 'none';
+                 userInfo.style.display = 'flex';
+                 usernameText.innerText = '你好，' + user;
+            } else {
+                // 未登录
+                loginBtn.style.display = 'inline-block';
+                 userInfo.style.display = 'none';
+            }
+
+             const needLoginElements = 
+             document.querySelectorAll('.need-login');
+              needLoginElements.forEach(el => {
+                el.addEventListener('click', function(e) 
+                {
+                  const user = getLoginUser();
+                  if (!user) {
+                    // 未登录：阻止跳转 + 弹提示
+                     e.preventDefault();
+                      alert('请先登录后再使用此功能！');
+                      // 跳转到登录页并记录当前页
+                      location.href = '02.html?redirect=' + encodeURIComponent(location.href);
+                  } 
+                  // 已登录：不做任何处理，正常跳转
+                });
+              });
+        };
+    </script>
+</body>
+</html>
